@@ -221,3 +221,54 @@ document.addEventListener("DOMContentLoaded", () => {
   showDealStrip();
   $$(".year").forEach(y => (y.textContent = new Date().getFullYear()));
 });
+/* ---------- Swipe between pages (phones and tablets) ----------
+   Swipe LEFT  → next page     (Home → Menu → Build Your Own → … → Contact)
+   Swipe RIGHT → previous page (Contact → … → Home)
+---------------------------------------------------------------- */
+const PAGE_ORDER = [
+  "index.html", "menu.html", "build.html", "deals.html", "rewards.html",
+  "catering.html", "gift-card.html", "about.html", "contact.html"
+];
+
+(function swipeNav() {
+  let startX = 0, startY = 0, startTime = 0, ignore = false;
+
+  // Which page are we on? (an empty path means index.html)
+  const current = location.pathname.split("/").pop() || "index.html";
+  const index = PAGE_ORDER.indexOf(current);
+  if (index === -1) return; // e.g. cart.html is not in the swipe order
+
+  document.addEventListener("touchstart", e => {
+    const t = e.touches[0];
+    startX = t.clientX;
+    startY = t.clientY;
+    startTime = Date.now();
+    // Don't change page when swiping inside things that scroll sideways or take input
+    ignore = !!e.target.closest(".gallery, .chips, input, textarea, select, .slide-controls");
+  }, { passive: true });
+
+  document.addEventListener("touchend", e => {
+    if (ignore) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - startX;
+    const dy = t.clientY - startY;
+    const time = Date.now() - startTime;
+
+    // Must be a quick, mostly sideways swipe (not a scroll)
+    if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.5 || time > 600) return;
+
+    // In Arabic (right-to-left) the directions are flipped
+    const rtl = document.documentElement.dir === "rtl";
+    const goNext = rtl ? dx > 0 : dx < 0;
+    const target = goNext ? index + 1 : index - 1;
+
+    if (target < 0 || target >= PAGE_ORDER.length) {
+      toast(goNext ? "That's the last page" : "You're on the first page");
+      return;
+    }
+
+    // Small slide-out animation, then open the next page
+    document.body.classList.add(goNext ? "swipe-out-left" : "swipe-out-right");
+    setTimeout(() => { location.href = PAGE_ORDER[target]; }, 180);
+  }, { passive: true });
+})();

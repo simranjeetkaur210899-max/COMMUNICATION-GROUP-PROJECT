@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img"><title>Mutabal baba ghanoug</title>
+<defs>
+  <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+  <radialGradient id="crust" cx="45%" cy="40%" r="60%">
+    <stop offset="0" stop-color="#f6dba3"/><stop offset=".7" stop-color="#e6b065"/><stop offset="1" stop-color="#bd7832"/>
+  </radialGradient>
+  <radialGradient id="dough" cx="40%" cy="35%" r="65%">
+    <stop offset="0" stop-color="#f8e4b8"/><stop offset="1" stop-color="#e9bf7a"/>
+  </radialGradient>
+  <radialGradient id="wood" cx="50%" cy="45%" r="60%">
+    <stop offset="0" stop-color="#b9824d"/><stop offset="1" stop-color="#7f5130"/>
+  </radialGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#ffb347" stop-opacity=".75"/><stop offset="1" stop-color="#ff8a1e" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="tatreez" width="48" height="48" patternUnits="userSpaceOnUse">
+    <rect width="48" height="48" fill="#f3e9d7"/>
+    <g fill="#b3302a" opacity=".55">
+      <rect x="21" y="9" width="6" height="6"/><rect x="15" y="15" width="6" height="6"/><rect x="27" y="15" width="6" height="6"/>
+      <rect x="9" y="21" width="6" height="6"/><rect x="33" y="21" width="6" height="6"/><rect x="15" y="27" width="6" height="6"/>
+      <rect x="27" y="27" width="6" height="6"/><rect x="21" y="33" width="6" height="6"/>
+    </g>
+    <rect x="21" y="21" width="6" height="6" fill="#22391e" opacity=".6"/>
+  </pattern>
+  <pattern id="linen" width="14" height="14" patternUnits="userSpaceOnUse">
+    <rect width="14" height="14" fill="#efe3cd"/><path d="M0 7h14M7 0v14" stroke="#e4d4b8" stroke-width="1"/>
+  </pattern>
+  <pattern id="slate" width="30" height="30" patternUnits="userSpaceOnUse">
+    <rect width="30" height="30" fill="#2a3a26"/><path d="M0 30L30 0" stroke="#324530" stroke-width="2"/>
+  </pattern>
+</defs><rect width="800" height="600" fill="url(#tatreez)"/><ellipse cx="412" cy="320" rx="230" ry="218.5" fill="#000" opacity="0.28" filter="url(#blur)"/><circle cx="400" cy="300" r="230" fill="#f7f2e8"/><circle cx="400" cy="300" r="223.1" fill="none" stroke="#2f6aa1" stroke-width="6.8999999999999995" opacity=".55"/><circle cx="400" cy="300" r="202.4" fill="#ece4d4"/><circle cx="400" cy="300" r="184.0" fill="#cdb48a"/><circle cx="400" cy="300" r="126.50000000000001" fill="none" stroke="#dcc7a0" stroke-width="23.0"/><circle cx="400" cy="300" r="64.4" fill="#c9b337" opacity=".55"/><circle cx="447.0" cy="401.9" r="8.1" fill="#9e1b32" opacity="1"/><circle cx="504.4" cy="267.5" r="7.5" fill="#c2283f" opacity="1"/><circle cx="331.4" cy="318.4" r="7.8" fill="#9e1b32" opacity="1"/><circle cx="348.9" cy="401.2" r="9.6" fill="#9e1b32" opacity="1"/><circle cx="430.1" cy="353.9" r="8.2" fill="#9e1b32" opacity="1"/><circle cx="448.4" cy="179.0" r="9.5" fill="#c2283f" opacity="1"/><circle cx="416.0" cy="373.7" r="6.9" fill="#c2283f" opacity="1"/><circle cx="421.7" cy="415.6" r="8.8" fill="#c2283f" opacity="1"/><circle cx="448.8" cy="204.9" r="7.9" fill="#9e1b32" opacity="1"/><circle cx="379.7" cy="402.0" r="8.6" fill="#c2283f" opacity="1"/><circle cx="355.8" cy="199.7" r="7.5" fill="#9e1b32" opacity="1"/><circle cx="325.4" cy="201.0" r="7.4" fill="#c2283f" opacity="1"/><circle cx="282.1" cy="241.1" r="7.6" fill="#c2283f" opacity="1"/><circle cx="321.4" cy="282.8" r="9.7" fill="#c2283f" opacity="1"/></svg>

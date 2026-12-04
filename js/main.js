@@ -89,6 +89,19 @@ const Points = {
   }
 };
 
+(function resetOnRefresh() {
+  const nav = performance.getEntriesByType("navigation")[0];
+  if (!nav || nav.type !== "reload") return;
+
+  // Give back points for any rewards that were in the cart
+  Cart.items().forEach(item => {
+    if (item.reward) Points.add(item.reward, "Reward returned: " + item.name);
+  });
+
+  Store.set("mh_cart", []);     // empty the cart
+  Store.set("mh_promo", null);  // remove the applied deal
+})();
+
 /* ---------- Header: cart badge, mobile menu, active link ---------- */
 function updateBadge() {
   const n = Cart.count();

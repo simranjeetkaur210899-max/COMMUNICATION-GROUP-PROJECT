@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Order | Manoush'eh Vancouver</title>
+  <meta name="description" content="Review your Manoush'eh order, add a promo code and check out for pickup.">
+  <link rel="icon" href="images/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Lalezar&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="cart">
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <div class="topbar">
+    <div class="wrap">
+      <span class="open-status">Checking hours…</span>
+      <span><span data-i18n="top.address">620 Davie St, Vancouver</span> · <a href="tel:+16044404402">(604) 440-4402</a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="Manoush'eh logo" width="54" height="54">
+        <span>Manoush'eh</span>
+      </a>
+      <nav id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" data-page="home" data-i18n="nav.home">Home</a></li>
+          <li><a href="menu.html" data-page="menu" data-i18n="nav.menu">Menu</a></li>
+          <li><a href="build.html" data-page="build" data-i18n="nav.build">Build Your Own</a></li>
+          <li><a href="deals.html" data-page="deals" data-i18n="nav.deals">Deals</a></li>
+          <li><a href="rewards.html" data-page="rewards" data-i18n="nav.rewards">Rewards</a></li>
+          <li><a href="catering.html" data-page="catering" data-i18n="nav.catering">Catering</a></li>
+          <li><a href="gift-card.html" data-page="gift" data-i18n="nav.gift">Gift Cards</a></li>
+          <li><a href="about.html" data-page="about" data-i18n="nav.about">About</a></li>
+          <li><a href="contact.html" data-page="contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="lang-toggle" type="button">عربي</button>
+      <a class="cart-link" href="cart.html" aria-label="Your order"><span data-i18n="nav.order">Order</span> <span class="cart-count" hidden>0</span></a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="wrap">
+        <h1 data-i18n="cart.title">Your order</h1>
+        <p>Pickup at 620 Davie Street. Add a promo code to save.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div id="cart-empty" hidden>
+          <h2>Your order is empty</h2>
+          <p class="lead">Hungry? Pick something from the menu or build your own.</p>
+          <div class="btn-row"><a class="btn" href="menu.html">Browse the menu</a><a class="btn btn-ghost" style="color:var(--green)" href="build.html">Build your own</a></div>
+        </div>
+
+        <div class="cart-layout" id="checkout-area">
+          <ul class="lines" id="cart-items"></ul>
+
+          <div>
+            <div class="panel">
+              <h3>Deal / promo code</h3>
+              <form class="promo-form" id="promo-form">
+                <input type="text" id="promo-input" placeholder="e.g. WELCOME10" aria-label="Promo code" autocomplete="off">
+                <button class="btn btn-small" type="submit">Apply</button>
+              </form>
+              <p class="promo-msg" id="promo-msg"></p>
+              <button class="link-btn" id="remove-promo" hidden>Remove code</button>
+              <p class="note">Deals you pick on the <a href="deals.html">Deals page</a> show up here automatically.</p>
+            </div>
+
+            <div class="panel">
+              <div class="sum-row"><span>Subtotal</span><span class="num" id="sum-sub"></span></div>
+              <div class="sum-row"><span>Discount</span><span class="num" id="sum-disc"></span></div>
+              <div class="sum-row"><span>GST (5%)</span><span class="num" id="sum-gst"></span></div>
+              <div class="sum-row sum-total"><span>Total</span><span class="num" id="sum-total"></span></div>
+              <div class="sum-row points-earn"><span>You'll earn</span><span id="sum-points"></span></div>
+            </div>
+
+            <form class="panel form-grid" id="checkout-form" novalidate>
+              <h3>Pickup details</h3>
+              <label class="field">Name <input type="text" id="cust-name" autocomplete="name" required></label>
+              <label class="field">Phone <input type="tel" id="cust-phone" autocomplete="tel" placeholder="604 555 0123" required></label>
+              <label class="field">Pickup time <select id="pickup"></select></label>
+              <p class="error" id="form-error" hidden>Please enter your name and a 10-digit phone number.</p>
+              <button class="btn" type="submit" data-i18n="cart.place">Place order (demo)</button>
+              <p class="note">Pay at pickup. Gift cards are not discounted and don't earn points. Demo only — no real order is sent.</p>
+            </form>
+          </div>
+        </div>
+
+        <div class="confirm" id="confirm" hidden></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <section>
+          <h3>Manoush'eh</h3>
+          <p data-i18n="foot.aboutText">Family-owned, halal Middle Eastern bakery on Davie Street. Fresh manousheh baked every day.</p>
+        </section>
+        <section>
+          <h3 data-i18n="foot.visit">Visit</h3>
+          <ul>
+            <li>620 Davie Street<br>Vancouver, BC V6B 2G5</li>
+            <li><a href="tel:+16044404402">(604) 440-4402</a></li>
+            <li><a href="mailto:manoushehbc@gmail.com">manoushehbc@gmail.com</a></li>
+          </ul>
+        </section>
+        <section>
+          <h3 data-i18n="foot.explore">Explore</h3>
+          <ul>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="build.html">Build your own</a></li>
+            <li><a href="deals.html">Deals</a></li>
+            <li><a href="rewards.html">Rewards</a></li>
+            <li><a href="catering.html">Catering</a></li>
+            <li><a href="gift-card.html">Gift cards</a></li>
+          </ul>
+        </section>
+        <section>
+          <h3 data-i18n="foot.follow">Follow &amp; order</h3>
+          <ul>
+            <li><a href="https://www.instagram.com/manoushehbc/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.facebook.com/manoushehbc/" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="https://www.doordash.com/store/manoush'eh-lebanese-vancouver-23923962/687446/" target="_blank" rel="noopener">DoorDash</a></li>
+            <li><a href="https://www.ubereats.com/ca/store/manousheh/hDZszCSvQyu-kJGM8e8A2w" target="_blank" rel="noopener">Uber Eats</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="footer-bottom">&copy; <span class="year"></span> Manoush'eh. Student redesign project (HTML5, CSS, JavaScript). Menu and hours from manousheh.ca; logo and illustrations are original artwork. Cart, deals and points are a demo saved in your browser.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

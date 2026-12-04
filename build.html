@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build Your Own Manousheh | Manoush'eh Vancouver</title>
+  <meta name="description" content="Build your own manousheh and see the price update instantly.">
+  <link rel="icon" href="images/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Lalezar&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="build">
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <div class="topbar">
+    <div class="wrap">
+      <span class="open-status">Checking hours…</span>
+      <span><span data-i18n="top.address">620 Davie St, Vancouver</span> · <a href="tel:+16044404402">(604) 440-4402</a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="Manoush'eh logo" width="54" height="54">
+        <span>Manoush'eh</span>
+      </a>
+      <nav id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" data-page="home" data-i18n="nav.home">Home</a></li>
+          <li><a href="menu.html" data-page="menu" data-i18n="nav.menu">Menu</a></li>
+          <li><a href="build.html" data-page="build" data-i18n="nav.build">Build Your Own</a></li>
+          <li><a href="deals.html" data-page="deals" data-i18n="nav.deals">Deals</a></li>
+          <li><a href="rewards.html" data-page="rewards" data-i18n="nav.rewards">Rewards</a></li>
+          <li><a href="catering.html" data-page="catering" data-i18n="nav.catering">Catering</a></li>
+          <li><a href="gift-card.html" data-page="gift" data-i18n="nav.gift">Gift Cards</a></li>
+          <li><a href="about.html" data-page="about" data-i18n="nav.about">About</a></li>
+          <li><a href="contact.html" data-page="contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="lang-toggle" type="button">عربي</button>
+      <a class="cart-link" href="cart.html" aria-label="Your order"><span data-i18n="nav.order">Order</span> <span class="cart-count" hidden>0</span></a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="wrap">
+        <h1 data-i18n="build.title">Build your own manousheh</h1>
+        <p>Choose a base, a dough and your favourite toppings. Your price updates with every click.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap builder">
+        <form id="builder" onsubmit="return false">
+          <fieldset><legend>1. Choose your base</legend><div class="options" id="opt-base"></div></fieldset>
+          <fieldset><legend>2. Choose your dough</legend><div class="options" id="opt-dough"></div></fieldset>
+          <fieldset><legend>3. Add toppings</legend><div class="options" id="opt-toppings"></div></fieldset>
+          <fieldset><legend>4. Extras</legend><div class="options" id="opt-extras"></div></fieldset>
+          <p class="note">Topping and extra prices are sample prices for this class project.</p>
+        </form>
+
+        <aside class="summary" aria-live="polite">
+          <div class="pie">
+            <img src="images/food-special.svg" alt="Your manousheh">
+            <div id="topping-dots"></div>
+          </div>
+          <p class="live-price" id="live-price">$0.00</p>
+          <p><span id="live-each"></span> · <span class="badge" id="live-veg"></span></p>
+          <ul class="live-list" id="live-list"></ul>
+          <div class="qty-row">
+            <button class="round" type="button" id="qty-minus" aria-label="Fewer">−</button>
+            <input type="number" id="qty" value="1" min="1" max="20" aria-label="Quantity">
+            <button class="round" type="button" id="qty-plus" aria-label="More">+</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn" type="button" id="add-build" data-i18n="build.add">Add to order</button>
+            <button class="link-btn" type="button" id="reset-build">Start over</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <div class="mobile-bar" aria-hidden="true">
+      <span>Your price <strong id="bar-price">$0.00</strong></span>
+      <a class="btn btn-gold btn-small" href="#add-build">Review &amp; add</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <section>
+          <h3>Manoush'eh</h3>
+          <p data-i18n="foot.aboutText">Family-owned, halal Middle Eastern bakery on Davie Street. Fresh manousheh baked every day.</p>
+        </section>
+        <section>
+          <h3 data-i18n="foot.visit">Visit</h3>
+          <ul>
+            <li>620 Davie Street<br>Vancouver, BC V6B 2G5</li>
+            <li><a href="tel:+16044404402">(604) 440-4402</a></li>
+            <li><a href="mailto:manoushehbc@gmail.com">manoushehbc@gmail.com</a></li>
+          </ul>
+        </section>
+        <section>
+          <h3 data-i18n="foot.explore">Explore</h3>
+          <ul>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="build.html">Build your own</a></li>
+            <li><a href="deals.html">Deals</a></li>
+            <li><a href="rewards.html">Rewards</a></li>
+            <li><a href="catering.html">Catering</a></li>
+            <li><a href="gift-card.html">Gift cards</a></li>
+          </ul>
+        </section>
+        <section>
+          <h3 data-i18n="foot.follow">Follow &amp; order</h3>
+          <ul>
+            <li><a href="https://www.instagram.com/manoushehbc/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.facebook.com/manoushehbc/" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="https://www.doordash.com/store/manoush'eh-lebanese-vancouver-23923962/687446/" target="_blank" rel="noopener">DoorDash</a></li>
+            <li><a href="https://www.ubereats.com/ca/store/manousheh/hDZszCSvQyu-kJGM8e8A2w" target="_blank" rel="noopener">Uber Eats</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="footer-bottom">&copy; <span class="year"></span> Manoush'eh. Student redesign project (HTML5, CSS, JavaScript). Menu and hours from manousheh.ca; logo and illustrations are original artwork. Cart, deals and points are a demo saved in your browser.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

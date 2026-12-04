@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catering | Manoush'eh Vancouver</title>
+  <meta name="description" content="Manoush'eh catering for offices and family events — instant quote.">
+  <link rel="icon" href="images/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Lalezar&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="catering">
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <div class="topbar">
+    <div class="wrap">
+      <span class="open-status">Checking hours…</span>
+      <span><span data-i18n="top.address">620 Davie St, Vancouver</span> · <a href="tel:+16044404402">(604) 440-4402</a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="images/logo.svg" alt="Manoush'eh logo" width="54" height="54">
+        <span>Manoush'eh</span>
+      </a>
+      <nav id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" data-page="home" data-i18n="nav.home">Home</a></li>
+          <li><a href="menu.html" data-page="menu" data-i18n="nav.menu">Menu</a></li>
+          <li><a href="build.html" data-page="build" data-i18n="nav.build">Build Your Own</a></li>
+          <li><a href="deals.html" data-page="deals" data-i18n="nav.deals">Deals</a></li>
+          <li><a href="rewards.html" data-page="rewards" data-i18n="nav.rewards">Rewards</a></li>
+          <li><a href="catering.html" data-page="catering" data-i18n="nav.catering">Catering</a></li>
+          <li><a href="gift-card.html" data-page="gift" data-i18n="nav.gift">Gift Cards</a></li>
+          <li><a href="about.html" data-page="about" data-i18n="nav.about">About</a></li>
+          <li><a href="contact.html" data-page="contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="lang-toggle" type="button">عربي</button>
+      <a class="cart-link" href="cart.html" aria-label="Your order"><span data-i18n="nav.order">Order</span> <span class="cart-count" hidden>0</span></a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-hero has-img">
+      <img src="images/scene-saj.svg" alt="">
+      <div class="wrap">
+        <h1 data-i18n="catering.title">Catering for your event</h1>
+        <p>Pick a package and the number of guests — your quote updates right away. No account needed.</p>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap builder">
+        <form id="catering-form" novalidate>
+          <fieldset>
+            <legend>1. How many guests?</legend>
+            <div class="qty-row">
+              <button class="round" type="button" data-guests="-5" aria-label="5 fewer guests">−</button>
+              <input type="number" id="cat-guests" value="20" min="2" max="150" aria-label="Number of guests">
+              <button class="round" type="button" data-guests="5" aria-label="5 more guests">+</button>
+              <span class="note">Quick pick:</span>
+              <button class="chip" type="button" data-preset="10">10</button>
+              <button class="chip" type="button" data-preset="25">25</button>
+              <button class="chip" type="button" data-preset="50">50</button>
+            </div>
+          </fieldset>
+          <fieldset><legend>2. Choose a package</legend><div class="pkgs" id="cat-packages"></div></fieldset>
+          <fieldset><legend>3. Add something sweet (optional)</legend><div class="options" id="cat-addons"></div></fieldset>
+          <fieldset>
+            <legend>4. When &amp; how</legend>
+            <div class="form-2">
+              <label class="field">Date <input type="date" id="cat-date" required></label>
+              <label class="field">Time
+                <select id="cat-time" required>
+                  <option>11:00 am</option><option>12:00 pm</option><option selected>12:30 pm</option>
+                  <option>1:00 pm</option><option>5:00 pm</option><option>6:00 pm</option>
+                </select>
+              </label>
+            </div>
+            <div class="segmented" role="radiogroup" aria-label="Pickup or delivery">
+              <label><input type="radio" name="method_choice" value="pickup" checked><span>Pickup on Davie St</span></label>
+              <label><input type="radio" name="method_choice" value="delivery"><span>Delivery (+$15)</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>5. Your details</legend>
+            <div class="form-2">
+              <label class="field">Name <input type="text" name="cname" required minlength="2" autocomplete="name"></label>
+              <label class="field">Phone <input type="tel" name="cphone" required pattern="[0-9()+ -]{10,}" autocomplete="tel" placeholder="604 555 0123"></label>
+            </div>
+            <label class="field" style="margin-top:14px">Email <input type="email" name="cemail" required autocomplete="email"></label>
+            <label class="field" style="margin-top:14px">Notes (allergies, setup) <textarea name="cnotes" rows="3"></textarea></label>
+          </fieldset>
+          <button class="btn" type="submit" data-i18n="catering.send">Send catering request</button>
+          <p class="form-result" id="cat-result" hidden></p>
+          <p class="note">Packages use real combo prices from manousheh.ca; delivery fee and add-on quantities are estimates for this demo.</p>
+        </form>
+
+        <aside class="summary" aria-live="polite">
+          <p class="eyebrow">Your quote</p>
+          <p class="live-price" id="q-total">$0.00</p>
+          <p><span id="q-per"></span> · <span class="badge" id="q-guests"></span></p>
+          <ul class="live-list" id="q-lines"></ul>
+          <div class="sum-row"><span>GST (5%)</span><span class="num" id="q-gst"></span></div>
+          <p class="note">Order at least 2 days ahead. We'll call to confirm.</p>
+        </aside>
+      </div>
+    </section>
+    <div class="mobile-bar" aria-hidden="true">
+      <span>Quote <strong id="bar-quote">$0.00</strong></span>
+      <a class="btn btn-gold btn-small" href="#q-total">See details</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <section>
+          <h3>Manoush'eh</h3>
+          <p data-i18n="foot.aboutText">Family-owned, halal Middle Eastern bakery on Davie Street. Fresh manousheh baked every day.</p>
+        </section>
+        <section>
+          <h3 data-i18n="foot.visit">Visit</h3>
+          <ul>
+            <li>620 Davie Street<br>Vancouver, BC V6B 2G5</li>
+            <li><a href="tel:+16044404402">(604) 440-4402</a></li>
+            <li><a href="mailto:manoushehbc@gmail.com">manoushehbc@gmail.com</a></li>
+          </ul>
+        </section>
+        <section>
+          <h3 data-i18n="foot.explore">Explore</h3>
+          <ul>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="build.html">Build your own</a></li>
+            <li><a href="deals.html">Deals</a></li>
+            <li><a href="rewards.html">Rewards</a></li>
+            <li><a href="catering.html">Catering</a></li>
+            <li><a href="gift-card.html">Gift cards</a></li>
+          </ul>
+        </section>
+        <section>
+          <h3 data-i18n="foot.follow">Follow &amp; order</h3>
+          <ul>
+            <li><a href="https://www.instagram.com/manoushehbc/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.facebook.com/manoushehbc/" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="https://www.doordash.com/store/manoush'eh-lebanese-vancouver-23923962/687446/" target="_blank" rel="noopener">DoorDash</a></li>
+            <li><a href="https://www.ubereats.com/ca/store/manousheh/hDZszCSvQyu-kJGM8e8A2w" target="_blank" rel="noopener">Uber Eats</a></li>
+          </ul>
+        </section>
+      </div>
+      <p class="footer-bottom">&copy; <span class="year"></span> Manoush'eh. Student redesign project (HTML5, CSS, JavaScript). Menu and hours from manousheh.ca; logo and illustrations are original artwork. Cart, deals and points are a demo saved in your browser.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>
